@@ -85,3 +85,82 @@ moedaBtn.addEventListener("click", () => {
     document.querySelector("#moedaResultado").textContent = 
         `Resultado: ${resultado.toFixed(2)} ${para}`; 
 });
+const historicoLista = document.querySelector("#historicoLista");
+
+function registrarHistorico(texto) {
+  const li = document.createElement("li");
+  li.className = "list-group-item";
+  li.textContent = texto;
+  historicoLista.appendChild(li);
+
+  // Limitar a 10 itens
+  if (historicoLista.children.length > 10) {
+    historicoLista.removeChild(historicoLista.firstChild);
+  }
+}
+
+function validarValor(valor, elementoResultado) {
+  if (isNaN(valor)) {
+    elementoResultado.textContent = "Digite um valor válido";
+    return false;
+  }
+  return true;
+}
+tempBtn.addEventListener("click", () => {
+  const valor = parseFloat(document.querySelector("#tempInput").value);
+  const de = document.querySelector("#tempDe").value;
+  const para = document.querySelector("#tempPara").value;
+  const display = document.querySelector("#tempResultado");
+
+  if (!validarValor(valor, display)) return;
+
+  const resultado = converterTemperatura(valor, de, para);
+  display.textContent = `Resultado: ${resultado.toFixed(2)} ${para}`;
+
+  registrarHistorico(
+    `Temperatura: ${valor} ${de} → ${resultado.toFixed(2)} ${para}`
+  );
+});
+moedaBtn.addEventListener("click", () => {
+  const valor = parseFloat(document.querySelector("#moedaInput").value);
+  const de = document.querySelector("#moedaDe").value;
+  const para = document.querySelector("#moedaPara").value;
+  const display = document.querySelector("#moedaResultado");
+
+  if (!validarValor(valor, display)) return;
+
+  const resultado = converterMoeda(valor, de, para);
+  display.textContent = `Resultado: ${resultado.toFixed(2)} ${para}`;
+
+  registrarHistorico(
+    `Moeda: ${valor} ${de} → ${resultado.toFixed(2)} ${para}`
+  );
+});
+const fatoresComprimento = {
+  m: 1,
+  cm: 0.01,
+  km: 1000
+};
+
+function converterComprimento(valor, de, para) {
+  if (de === para) return valor;
+  return valor * fatoresComprimento[de] / fatoresComprimento[para];
+}
+
+const compBtn = document.querySelector("#compBtn");
+
+compBtn.addEventListener("click", () => {
+  const valor = parseFloat(document.querySelector("#compInput").value);
+  const de = document.querySelector("#compDe").value;
+  const para = document.querySelector("#compPara").value;
+  const display = document.querySelector("#compResultado");
+
+  if (!validarValor(valor, display)) return;
+
+  const resultado = converterComprimento(valor, de, para);
+  display.textContent = `Resultado: ${resultado.toFixed(2)} ${para}`;
+
+  registrarHistorico(
+    `Comprimento: ${valor} ${de} → ${resultado.toFixed(2)} ${para}`
+  );
+});

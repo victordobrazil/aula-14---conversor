@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+.card {
+  background-color: #f4f9f9;
+}
+
+.alert {
+  background-color: #f7941f;
+  color: #fff;
+}
+
+.btn-primary {
+  background-color: #005f5c;
+  border: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #003f3d;
+  transform: scale(1.05);
+}
